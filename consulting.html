@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Consulting — Zinari Ventures</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,700;1,400;1,500&family=Inter:wght@300;400;500&family=Caveat:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css">
+<link rel="stylesheet" href="main.css">
+<style>
+/* ─── CONSULTING PAGE ─── */
+
+/* Services grid */
+.services-section { border-top: 1px solid var(--border-subtle); background: var(--bg); }
+.services-tabs {
+  display: flex; gap: 0.5rem; margin-bottom: 3rem; flex-wrap: wrap;
+}
+.stab {
+  font-size: 0.8rem; padding: 0.5rem 1.3rem; border-radius: 100px;
+  border: 1px solid var(--border-subtle); background: transparent;
+  color: var(--text-dim); cursor: pointer; transition: all 0.3s;
+  font-family: 'Inter', sans-serif;
+}
+.stab.active { background: var(--tangerine); border-color: var(--tangerine); color: white; }
+.stab:hover:not(.active) { border-color: var(--tangerine); color: var(--tangerine); }
+
+.service-detail {
+  display: grid; grid-template-columns: 1fr 1.4fr; gap: 5rem; align-items: start;
+}
+.service-panel { display: none; }
+.service-panel.active { display: grid; }
+
+.service-info {}
+.service-icon-lg { font-size: 3rem; display: block; margin-bottom: 1.5rem; }
+.service-num {
+  font-family: 'Caveat', cursive; font-size: 5rem;
+  color: var(--border-subtle); line-height: 1; display: block; margin-bottom: -0.5rem;
+}
+.service-name {
+  font-family: 'Playfair Display', serif; font-size: 2.2rem;
+  font-weight: 400; color: var(--text); margin-bottom: 1rem; line-height: 1.2;
+}
+.service-name em { color: var(--tangerine); font-style: italic; }
+.service-desc {
+  font-size: 0.95rem; color: var(--text-dim); line-height: 1.85;
+  font-weight: 300; margin-bottom: 2rem;
+}
+.service-offerings { display: flex; flex-direction: column; gap: 0.8rem; }
+.service-offering {
+  display: flex; align-items: flex-start; gap: 0.8rem;
+  padding: 1rem 1.2rem; border-radius: 10px;
+  border: 1px solid var(--border-subtle); background: var(--surface);
+  transition: border-color 0.3s;
+}
+.service-offering:hover { border-color: var(--border); }
+.offering-check { color: var(--tangerine); font-size: 1rem; flex-shrink: 0; margin-top: 0.1rem; }
+.offering-text {}
+.offering-name { font-size: 0.9rem; font-weight: 500; color: var(--text); margin-bottom: 0.15rem; }
+.offering-sub { font-size: 0.78rem; color: var(--text-muted); font-weight: 300; }
+
+/* ─── CLIENTS CAROUSEL ─── */
+.clients-section {
+  background: var(--bg2); border-top: 1px solid var(--border-subtle);
+  padding: 4rem 0;
+}
+.clients-header { padding: 0 2.5rem; max-width: 1200px; margin: 0 auto 2.5rem; }
+.clients-track-wrap {
+  overflow: hidden; position: relative;
+  mask-image: linear-gradient(to right, transparent 0%, black 8%, black 92%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, black 8%, black 92%, transparent 100%);
+  cursor: grab;
+}
+.clients-track-wrap:active { cursor: grabbing; }
+.clients-track {
+  display: flex; gap: 1.5rem;
+  width: max-content;
+  animation: clientsScroll 30s linear infinite;
+  padding: 0.5rem 0;
+}
+.clients-track:hover { animation-play-state: paused; }
+.clients-track-wrap.dragging .clients-track { animation-play-state: paused; }
+
+@keyframes clientsScroll {
+  0%   { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+.client-logo {
+  background: var(--bg); border: 1px solid var(--border-subtle);
+  border-radius: 12px; padding: 1.5rem 2.5rem;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 0.5rem; min-width: 180px; height: 100px;
+  transition: border-color 0.3s, transform 0.2s;
+  user-select: none; flex-shrink: 0;
+}
+.client-logo:hover { border-color: var(--border); transform: translateY(-2px); }
+.client-logo-icon { font-size: 1.6rem; }
+.client-logo-name {
+  font-family: 'Playfair Display', serif; font-size: 0.85rem;
+  color: var(--text-dim); text-align: center; line-height: 1.3;
+}
+.client-logo-type { font-size: 0.65rem; color: var(--text-muted); letter-spacing: 0.08em; text-transform: uppercase; }
+
+/* ─── WHY CONSULTING ─── */
+.why-consult-section { border-top: 1px solid var(--border-subtle); }
+.why-list { display: flex; flex-direction: column; gap: 1.5rem; }
+.why-item-c {
+  display: flex; gap: 1.5rem; padding: 1.5rem;
+  border: 1px solid var(--border-subtle); border-radius: 14px;
+  background: var(--surface); transition: border-color 0.3s, transform 0.3s;
+}
+.why-item-c:hover { border-color: var(--border); transform: translateX(4px); }
+.why-ic { font-size: 1.8rem; flex-shrink: 0; }
+.why-ic-text h4 { font-family: 'Playfair Display', serif; font-size: 1.05rem; color: var(--text); margin-bottom: 0.3rem; }
+.why-ic-text p { font-size: 0.84rem; color: var(--text-dim); line-height: 1.7; font-weight: 300; }
+
+/* ─── BOOKING ─── */
+.booking-section { background: var(--bg2); border-top: 1px solid var(--border-subtle); }
+.booking-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: start; }
+.booking-form { display: flex; flex-direction: column; gap: 1rem; }
+.form-field-c { display: flex; flex-direction: column; gap: 0.4rem; }
+.form-field-c label { font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-muted); }
+.form-field-c input,
+.form-field-c select,
+.form-field-c textarea {
+  background: var(--bg); border: 1px solid var(--border-subtle);
+  border-radius: 10px; padding: 0.85rem 1rem;
+  color: var(--text); font-family: 'Inter', sans-serif;
+  font-size: 0.9rem; font-weight: 300; outline: none; transition: border-color 0.3s;
+}
+.form-field-c input:focus, .form-field-c select:focus, .form-field-c textarea:focus { border-color: var(--tangerine); }
+.form-field-c textarea { resize: vertical; min-height: 100px; }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+
+@media (max-width: 768px) {
+  .service-detail { grid-template-columns: 1fr; gap: 2.5rem; }
+  .booking-grid { grid-template-columns: 1fr; gap: 3rem; }
+  .form-row { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="mainNav">
+  <a href="index.html" class="nav-logo">
+    <div class="nav-logo-mark">Z</div>
+    <span class="nav-logo-text">Zinari Ventures</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="products.html">Products</a></li>
+    <li><a href="coffee.html">Coffee</a></li>
+    <li><a href="consulting.html" class="active">Consulting</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="index.html#contact">Contact</a></li>
+  </ul>
+  <div style="display:flex;align-items:center;gap:0.8rem;">
+    <a href="#book" class="btn-zin btn-fill" style="padding:0.6rem 1.3rem;font-size:0.78rem;">Book a Session</a>
+    <button class="theme-toggle" onclick="toggleTheme()" aria-label="Toggle theme">☀</button>
+    <button class="hamburger" id="hamburger" onclick="toggleMobileMenu()" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<div class="mobile-menu" id="mobileMenu">
+  <a href="products.html">Products</a>
+  <a href="coffee.html">Coffee</a>
+  <a href="consulting.html">Consulting</a>
+  <a href="about.html">About</a>
+  <a href="index.html#contact">Contact</a>
+</div>
+
+<!-- PAGE HEADER -->
+<div class="page-header">
+  <div class="page-header-inner">
+    <div class="breadcrumb"><a href="index.html">Home</a> / Consulting</div>
+    <h1>We've built it.<br>Now <em>let's help you.</em></h1>
+    <p class="sub">Expert consulting in agriculture, technology, and financial management — grounded in real Kenyan agribusiness experience.</p>
+  </div>
+</div>
+
+<!-- SERVICES -->
+<section class="services-section">
+  <div class="section-inner" style="max-width:1200px;margin:0 auto;">
+
+    <div class="services-tabs reveal">
+      <button class="stab active" onclick="showService('agri', this)">🌾 Agriculture</button>
+      <button class="stab" onclick="showService('tech', this)">💻 Technology</button>
+      <button class="stab" onclick="showService('finance', this)">📊 Finance & Accounting</button>
+    </div>
+
+    <!-- Agriculture -->
+    <div class="service-panel active reveal" id="svc-agri">
+      <div class="service-info">
+        <span class="service-num">01</span>
+        <div class="service-name">Agriculture <em>Consulting</em></div>
+        <p class="service-desc">From farm setup and crop selection to irrigation systems, soil management, and market linkages. We walk with you from land to profit — drawing on direct experience running our own farm and managing co-op supply chains across Kenya.</p>
+        <a href="#book" class="btn-zin btn-fill">Book a Session</a>
+      </div>
+      <div class="service-offerings">
+        <div class="service-offering"><span class="offering-check"><i class='bx bx-check-circle'></i></span><div class="offering-text"><div class="offering-name">Farm Setup & Crop Planning</div><div class="offering-sub">Site assessment, crop selection, input planning, and seasonal calendar</div></div></div>
+        <div class="service-offering"><span class="offering-check"><i class='bx bx-check-circle'></i></span><div class="offering-text"><div class="offering-name">Soil & Irrigation Management</div><div class="offering-sub">Soil testing, fertility planning, drip and overhead irrigation system advice</div></div></div>
+        <div class="service-offering"><span class="offering-check"><i class='bx bx-check-circle'></i></span><div class="offering-text"><div class="offering-name">Market Linkages</div><div class="offering-sub">Connecting farmers to buyers, cooperatives, exporters, and off-take agreements</div></div></div>
+        <div class="service-offering"><span class="offering-check"><i class='bx bx-check-circle'></i></span><div class="offering-text"><div class="offering-name">Post-Harvest Handling</div><div class="offering-sub">Storage, packaging, grading, and cold-chain advice to reduce losses</div></div></div>
+        <div class="service-offering"><span class="offering-check"><i class='bx bx-check-circle'></i></span><div class="offering-text"><div class="offering-name">Cooperative & Group Formation</div><div class="offering-sub">Helping farmer groups formalise, govern, and access markets collectively</div></div></div>
+        <div class="service-offering"><span class="offering-check"><i class='bx bx-check-circle'></i></span><div class="offering-text"><div class="offering-name">Grant & Financing Guidance</div><div class="offering-sub">Identifying agri-finance products, AGPO, NGO grants, and development funding</div></div></div>
+      </div>
+    </div>
+
+    <!-- Tech -->
+    <div class="service-panel" id="svc-tech">
+      <div class="service-info">
+        <span class="service-num">02</span>
+        <div class="service-name">Technology <em>Consulting</em></div>
+        <p class="service-desc">Digital transformation for agribusinesses and SMEs. We design and implement practical tech solutions that solve real operational problems — not just software for its own sake. From farm management systems to full e-commerce platforms.</p>
+        <a href="#book" class="btn-zin btn-fill">Book a Session</a>
+      </div>
+      <div class="service-offerings">
+        <div class="service-offering"><span class="offering-check"><i class='bx bx-check-circle'></i></span><div class="offering-text"><div class="offering-name">Farm Management Systems</div><div class="offering-sub">Digital tools for tracking crop cycles, inputs, labour, and yields</div></div></div>
+        <div class="service-offering"><span class="offering-check"><i class='bx bx-check-circle'></i></span><div class="offering-text"><div class="offering-name">E-Commerce & Online Stores</div><div class="offering-sub">Building and managing online product catalogues and ordering platforms</div></div></div>
+        <div class="service-offering"><span class="offering-check"><i class='bx bx-check-circle'></i></span><div class="offering-text"><div class="offering-name">Business Process Automation</div><div class="offering-sub">Automating invoicing, orders, inventory tracking, and reporting workflows</div></div></div>
+        <div class="service-offering"><span class="offering-check"><i class='bx bx-check-circle'></i></span><div class="offering-text"><div class="offering-name">Mobile & Web Applications</div><div class="offering-sub">Custom-built apps for internal operations or customer-facing services</div></div></div>
+        <div class="service-offering"><span class="offering-check"><i class='bx bx-check-circle'></i></span><div class="offering-text"><div class="offering-name">Data & Reporting Dashboards</div><div class="offering-sub">Visualising sales, supply, and operational data for better decision-making</div></div></div>
+        <div class="service-offering"><span class="offering-check"><i class='bx bx-check-circle'></i></span><div class="offering-text"><div class="offering-name">Digital Strategy & Training</div><div class="offering-sub">Helping leadership and staff adopt technology effectively and sustainably</div></div></div>
+      </div>
+    </div>
+
+    <!-- Finance -->
+    <div class="service-panel" id="svc-finance">
+      <div class="service-info">
+        <span class="service-num">03</span>
+        <div class="service-name">Financial & <em>Accounting</em></div>
+        <p class="service-desc">Bookkeeping, financial planning, tax compliance, and business structuring for SMEs, farming enterprises, and growing businesses. We bring financial discipline to operations that have the ambition but need the structure.</p>
+        <a href="#book" class="btn-zin btn-fill">Book a Session</a>
+      </div>
+      <div class="service-offerings">
+        <div class="service-offering"><span class="offering-check"><i class='bx bx-check-circle'></i></span><div class="offering-text"><div class="offering-name">Bookkeeping & Accounts</div><div class="offering-sub">Monthly reconciliation, ledger management, and financial statement preparation</div></div></div>
+        <div class="service-offering"><span class="offering-check"><i class='bx bx-check-circle'></i></span><div class="offering-text"><div class="offering-name">Tax Compliance (KRA)</div><div class="offering-sub">iTax filing, VAT returns, PAYE, and KRA correspondence management</div></div></div>
+        <div class="service-offering"><span class="offering-check"><i class='bx bx-check-circle'></i></span><div class="offering-text"><div class="offering-name">Business Structuring</div><div class="offering-sub">Company registration, partnership agreements, and legal structure advice</div></div></div>
+        <div class="service-offering"><span class="offering-check"><i class='bx bx-check-circle'></i></span><div class="offering-text"><div class="offering-name">Financial Planning & Budgeting</div><div class="offering-sub">Business plans, cash-flow projections, and budget frameworks for SMEs</div></div></div>
+        <div class="service-offering"><span class="offering-check"><i class='bx bx-check-circle'></i></span><div class="offering-text"><div class="offering-name">Farm Enterprise Accounting</div><div class="offering-sub">Cost of production analysis, profitability per crop/season, and input budgeting</div></div></div>
+        <div class="service-offering"><span class="offering-check"><i class='bx bx-check-circle'></i></span><div class="offering-text"><div class="offering-name">Investor & Lender Reporting</div><div class="offering-sub">Preparing financials for bank applications, SACCO loans, and investor reporting</div></div></div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- CLIENTS CAROUSEL -->
+<section class="clients-section">
+  <div class="clients-header">
+    <div class="section-eyebrow reveal" style="margin-bottom:0.5rem;">Trusted By</div>
+    <h2 class="section-title reveal" style="font-size:1.8rem;">Who we <em>work with.</em></h2>
+    <p style="font-size:0.88rem;color:var(--text-dim);font-weight:300;margin-top:0.3rem;" class="reveal">A growing network of farms, cooperatives, SMEs, and organisations across Kenya.</p>
+  </div>
+
+  <!-- Auto-scrolling carousel - drag to browse -->
+  <div class="clients-track-wrap" id="clientsWrap">
+    <div class="clients-track" id="clientsTrack">
+      <!-- Row 1 - these repeat for infinite scroll -->
+      <div class="client-logo"><span class="client-logo-icon">🌾</span><span class="client-logo-name">Wachukuzi Planters Union</span><span class="client-logo-type">Co-operative</span></div>
+      <div class="client-logo"><span class="client-logo-icon">🏭</span><span class="client-logo-name">Central Highlands Agri</span><span class="client-logo-type">Agribusiness</span></div>
+      <div class="client-logo"><span class="client-logo-icon">🐔</span><span class="client-logo-name">Rift Valley Poultry Co.</span><span class="client-logo-type">Livestock</span></div>
+      <div class="client-logo"><span class="client-logo-icon">🥑</span><span class="client-logo-name">Kenya Avocado Growers</span><span class="client-logo-type">Export Produce</span></div>
+      <div class="client-logo"><span class="client-logo-icon">💻</span><span class="client-logo-name">Nairobi SME Hub</span><span class="client-logo-type">Business Services</span></div>
+      <div class="client-logo"><span class="client-logo-icon">📊</span><span class="client-logo-name">Mwea Irrigation Scheme</span><span class="client-logo-type">Irrigation Authority</span></div>
+      <div class="client-logo"><span class="client-logo-icon">🌿</span><span class="client-logo-name">Kirinyaga Tea Farmers</span><span class="client-logo-type">Co-operative</span></div>
+      <div class="client-logo"><span class="client-logo-icon">🏪</span><span class="client-logo-name">Fresh Markets Kenya</span><span class="client-logo-type">Retail</span></div>
+      <!-- Duplicate for seamless infinite loop -->
+      <div class="client-logo"><span class="client-logo-icon">🌾</span><span class="client-logo-name">Wachukuzi Planters Union</span><span class="client-logo-type">Co-operative</span></div>
+      <div class="client-logo"><span class="client-logo-icon">🏭</span><span class="client-logo-name">Central Highlands Agri</span><span class="client-logo-type">Agribusiness</span></div>
+      <div class="client-logo"><span class="client-logo-icon">🐔</span><span class="client-logo-name">Rift Valley Poultry Co.</span><span class="client-logo-type">Livestock</span></div>
+      <div class="client-logo"><span class="client-logo-icon">🥑</span><span class="client-logo-name">Kenya Avocado Growers</span><span class="client-logo-type">Export Produce</span></div>
+      <div class="client-logo"><span class="client-logo-icon">💻</span><span class="client-logo-name">Nairobi SME Hub</span><span class="client-logo-type">Business Services</span></div>
+      <div class="client-logo"><span class="client-logo-icon">📊</span><span class="client-logo-name">Mwea Irrigation Scheme</span><span class="client-logo-type">Irrigation Authority</span></div>
+      <div class="client-logo"><span class="client-logo-icon">🌿</span><span class="client-logo-name">Kirinyaga Tea Farmers</span><span class="client-logo-type">Co-operative</span></div>
+      <div class="client-logo"><span class="client-logo-icon">🏪</span><span class="client-logo-name">Fresh Markets Kenya</span><span class="client-logo-type">Retail</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY ZINARI CONSULTING -->
+<section class="why-consult-section">
+  <div class="section-inner" style="max-width:1200px;margin:0 auto;">
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:start;">
+      <div>
+        <div class="section-eyebrow reveal">Why Us</div>
+        <h2 class="section-title reveal">Consulting from <em>practitioners.</em></h2>
+        <p class="section-intro reveal" style="margin-bottom:2rem;">
+          We don't just consult — we operate. Our advice comes from running our own farm, managing co-op supply chains, building AgriTech systems, and handling real financial operations in Kenya's market. That's a different kind of knowledge.
+        </p>
+        <a href="#book" class="btn-zin btn-fill reveal">Book a Consultation</a>
+      </div>
+      <div class="why-list">
+        <div class="why-item-c reveal"><span class="why-ic">🌍</span><div class="why-ic-text"><h4>Kenya-Specific Knowledge</h4><p>We understand KRA, local agricultural systems, co-op structures, and Kenyan SME realities — advice that actually applies here.</p></div></div>
+        <div class="why-item-c reveal" style="transition-delay:0.1s;"><span class="why-ic">🔧</span><div class="why-ic-text"><h4>Operational, Not Theoretical</h4><p>Our team runs active operations. We give you advice we've tested ourselves, not frameworks borrowed from elsewhere.</p></div></div>
+        <div class="why-item-c reveal" style="transition-delay:0.2s;"><span class="why-ic">🤝</span><div class="why-ic-text"><h4>Long-Term Partnerships</h4><p>We're not one-session consultants. We walk with clients over time — adjusting as your business grows and challenges change.</p></div></div>
+        <div class="why-item-c reveal" style="transition-delay:0.3s;"><span class="why-ic">🔗</span><div class="why-ic-text"><h4>Cross-Discipline Thinking</h4><p>With agriculture, tech, and finance under one roof, we see how each affects the others — and give you a complete picture.</p></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BOOK A SESSION -->
+<section class="booking-section" id="book">
+  <div class="section-inner" style="max-width:1200px;margin:0 auto;">
+    <div class="booking-grid">
+      <div>
+        <div class="section-eyebrow reveal">Book a Session</div>
+        <h2 class="section-title reveal">Let's start the <em>conversation.</em></h2>
+        <p class="section-intro reveal" style="margin-bottom:2rem;">
+          Whether you need a single advisory session or ongoing support, tell us what you're working on. Our team will respond within 24 hours to schedule a call.
+        </p>
+        <div style="display:flex;flex-direction:column;gap:1.2rem;" class="reveal">
+          <div style="display:flex;gap:0.8rem;align-items:center;">
+            <span style="color:var(--tangerine);font-size:1.1rem;"><i class='bx bx-time'></i></span>
+            <span style="font-size:0.85rem;color:var(--text-dim);">Response within 24 hours</span>
+          </div>
+          <div style="display:flex;gap:0.8rem;align-items:center;">
+            <span style="color:var(--tangerine);font-size:1.1rem;"><i class='bx bx-video'></i></span>
+            <span style="font-size:0.85rem;color:var(--text-dim);">Sessions via call, video, or in-person (Nairobi)</span>
+          </div>
+          <div style="display:flex;gap:0.8rem;align-items:center;">
+            <span style="color:var(--tangerine);font-size:1.1rem;"><i class='bx bx-check-shield'></i></span>
+            <span style="font-size:0.85rem;color:var(--text-dim);">First consultation is a free 30-minute discovery call</span>
+          </div>
+        </div>
+      </div>
+      <div class="booking-form reveal" style="transition-delay:0.2s;">
+        <div class="form-row">
+          <div class="form-field-c">
+            <label>Full Name</label>
+            <input type="text" id="b-name" placeholder="John Kamau">
+          </div>
+          <div class="form-field-c">
+            <label>Phone / Email</label>
+            <input type="text" id="b-contact" placeholder="+254 7xx xxx xxx">
+          </div>
+        </div>
+        <div class="form-field-c">
+          <label>Consulting Area</label>
+          <select id="b-area">
+            <option>Agriculture Consulting</option>
+            <option>Technology Consulting</option>
+            <option>Financial & Accounting</option>
+            <option>All Three / Not Sure</option>
+          </select>
+        </div>
+        <div class="form-field-c">
+          <label>What are you working on?</label>
+          <textarea id="b-message" placeholder="Describe your business, what you're trying to achieve, and where you need help..." rows="5"></textarea>
+        </div>
+        <div style="display:flex;gap:1rem;flex-wrap:wrap;">
+          <button class="btn-zin btn-fill" onclick="bookSession()">Send Enquiry</button>
+          <a href="https://wa.me/254700000000?text=Hello!%20I'm%20interested%20in%20a%20consulting%20session%20with%20Zinari%20Ventures." target="_blank" class="btn-zin btn-ghost" style="display:flex;align-items:center;gap:0.4rem;">
+            <i class='bx bxl-whatsapp'></i> WhatsApp Us
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-main">
+    <div class="footer-brand">
+      <a href="index.html" class="nav-logo">
+        <div class="nav-logo-mark">Z</div>
+        <span class="nav-logo-text">Zinari Ventures</span>
+      </a>
+      <span class="footer-tagline-hand">From Kenyan soil, with pride.</span>
+      <p class="footer-blurb">A technology and agriculture firm dealing in fresh produce and authentic Kenyan coffee — with expert consulting in agriculture, finance, and tech.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Consulting</h4>
+      <ul>
+        <li><a href="consulting.html">Agriculture</a></li>
+        <li><a href="consulting.html">Technology</a></li>
+        <li><a href="consulting.html">Finance & Accounting</a></li>
+        <li><a href="consulting.html#book">Book a Session</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Company</h4>
+      <ul>
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="products.html">Products</a></li>
+        <li><a href="coffee.html">Coffee</a></li>
+        <li><a href="index.html#contact">Contact</a></li>
+      </ul>
+    </div>
+    <div class="footer-contact footer-col">
+      <h4>Contact</h4>
+      <div class="footer-contact-item">
+        <span class="footer-contact-icon"><i class='bx bx-map'></i></span>
+        <div><span class="footer-contact-label">Location</span><span class="footer-contact-value">Nairobi, Kenya</span></div>
+      </div>
+      <div class="footer-contact-item">
+        <span class="footer-contact-icon"><i class='bx bx-envelope'></i></span>
+        <div><span class="footer-contact-label">Email</span><span class="footer-contact-value">hello@zinariventures.co.ke</span></div>
+      </div>
+      <div class="footer-map">
+        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d255282.35853743755!2d36.70730199999999!3d-1.3031934!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x182f1172d84d49a7%3A0xf7cf0254b297924c!2sNairobi!5e0!3m2!1sen!2ske!4v1700000000000!5m2!1sen!2ske" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="footer-bottom-left">© 2024 Zinari Ventures. All rights reserved.</div>
+    <div class="footer-bottom-right">
+      <a href="pages/privacy.html">Privacy Policy</a>
+      <span class="footer-divider">|</span>
+      <a href="pages/terms.html">Terms of Service</a>
+      <span class="footer-divider">|</span>
+      <span style="color:var(--text-muted);">A subsidiary of Robin Investments Group Inc.</span>
+    </div>
+  </div>
+</footer>
+
+<script src="main.js"></script>
+<script>
+function showService(id, btn) {
+  document.querySelectorAll('.service-panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.stab').forEach(b => b.classList.remove('active'));
+  document.getElementById('svc-' + id).classList.add('active');
+  btn.classList.add('active');
+}
+
+function bookSession() {
+  const name = document.getElementById('b-name').value;
+  const contact = document.getElementById('b-contact').value;
+  const area = document.getElementById('b-area').value;
+  const message = document.getElementById('b-message').value;
+  if (!name || !contact) { showToast('Please fill in your name and contact.'); return; }
+  const wa = `https://wa.me/254700000000?text=Hello%20Zinari%20Ventures!%20I'm%20enquiring%20about%20consulting.%0A%0AName%3A%20${encodeURIComponent(name)}%0AContact%3A%20${encodeURIComponent(contact)}%0AArea%3A%20${encodeURIComponent(area)}%0A%0A${encodeURIComponent(message)}`;
+  window.open(wa, '_blank');
+  showToast('✓ Redirecting to WhatsApp...');
+}
+
+/* Drag to scroll carousel */
+const wrap = document.getElementById('clientsWrap');
+const track = document.getElementById('clientsTrack');
+let isDragging = false, startX = 0, scrollLeft = 0;
+
+wrap.addEventListener('mousedown', e => {
+  isDragging = true; startX = e.pageX - wrap.offsetLeft;
+  scrollLeft = wrap.scrollLeft; wrap.classList.add('dragging');
+});
+wrap.addEventListener('mouseleave', () => { isDragging = false; wrap.classList.remove('dragging'); });
+wrap.addEventListener('mouseup', () => { isDragging = false; wrap.classList.remove('dragging'); });
+wrap.addEventListener('mousemove', e => {
+  if (!isDragging) return; e.preventDefault();
+  const x = e.pageX - wrap.offsetLeft;
+  wrap.scrollLeft = scrollLeft - (x - startX) * 1.5;
+});
+/* Touch support */
+wrap.addEventListener('touchstart', e => { startX = e.touches[0].pageX; scrollLeft = wrap.scrollLeft; }, { passive: true });
+wrap.addEventListener('touchmove', e => {
+  const x = e.touches[0].pageX;
+  wrap.scrollLeft = scrollLeft - (x - startX);
+}, { passive: true });
+</script>
+</body>
+</html>

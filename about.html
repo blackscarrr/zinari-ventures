@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>About — Zinari Ventures</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,700;1,400;1,500&family=Inter:wght@300;400;500&family=Caveat:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css">
+<link rel="stylesheet" href="main.css">
+<style>
+/* ─── ABOUT PAGE ─── */
+
+/* Mission section */
+.mission-section { border-top: 1px solid var(--border-subtle); }
+.mission-grid {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center;
+}
+.mission-quote {
+  font-family: 'Playfair Display', serif; font-size: 1.6rem; font-style: italic;
+  color: var(--text); line-height: 1.5; position: relative;
+  padding-left: 1.5rem; border-left: 3px solid var(--tangerine);
+  margin-bottom: 2rem;
+}
+.mission-vals { display: flex; flex-direction: column; gap: 1.2rem; }
+.mission-val {
+  display: flex; gap: 1rem; align-items: flex-start;
+  padding: 1rem 1.2rem; border-radius: 10px;
+  border: 1px solid var(--border-subtle); background: var(--surface);
+  transition: border-color 0.3s;
+}
+.mission-val:hover { border-color: var(--border); }
+.mv-icon { font-size: 1.2rem; flex-shrink: 0; margin-top: 0.1rem; }
+.mv-text h5 { font-family: 'Playfair Display', serif; font-size: 0.95rem; color: var(--text); margin-bottom: 0.2rem; }
+.mv-text p { font-size: 0.82rem; color: var(--text-dim); line-height: 1.65; font-weight: 300; }
+
+/* ─── STORY ─── */
+.story-section { background: var(--bg2); border-top: 1px solid var(--border-subtle); }
+.story-inner { max-width: 800px; margin: 0 auto; }
+.story-body {
+  font-size: 1rem; color: var(--text-dim); line-height: 2;
+  font-weight: 300;
+}
+.story-body p { margin-bottom: 1.8rem; }
+.story-body strong { color: var(--text); font-weight: 500; }
+.story-body em { color: var(--tangerine); font-style: italic; }
+
+/* ─── DIRECTORS ─── */
+.directors-section { border-top: 1px solid var(--border-subtle); }
+.directors-nav {
+  display: flex; gap: 0.5rem; margin-bottom: 3rem; flex-wrap: wrap;
+}
+.dir-nav-btn {
+  font-size: 0.8rem; padding: 0.5rem 1.3rem; border-radius: 100px;
+  border: 1px solid var(--border-subtle); background: transparent;
+  color: var(--text-dim); cursor: pointer; transition: all 0.3s;
+  font-family: 'Inter', sans-serif;
+}
+.dir-nav-btn.active { background: var(--tangerine); border-color: var(--tangerine); color: white; }
+.dir-nav-btn:hover:not(.active) { border-color: var(--tangerine); color: var(--tangerine); }
+
+.director-display {
+  display: grid; grid-template-columns: 280px 1fr; gap: 4rem; align-items: start;
+}
+.director-panel { display: none; }
+.director-panel.active { display: grid; }
+
+.director-avatar {
+  width: 100%; aspect-ratio: 1; border-radius: 20px;
+  background: var(--surface); border: 1px solid var(--border-subtle);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 5rem; position: relative; overflow: hidden;
+}
+.director-avatar::before {
+  content: ''; position: absolute; inset: 0;
+  background: radial-gradient(circle at 50% 0%, var(--tangerine-dim), transparent 70%);
+}
+.director-avatar-initials {
+  font-family: 'Playfair Display', serif; font-size: 4rem; font-weight: 700;
+  color: var(--tangerine); opacity: 0.6; position: relative; z-index: 1;
+  letter-spacing: -0.05em;
+}
+
+.director-info {}
+.director-role {
+  font-family: 'Caveat', cursive; font-size: 1rem; color: var(--tangerine);
+  display: block; margin-bottom: 0.5rem;
+}
+.director-name {
+  font-family: 'Playfair Display', serif; font-size: 2.5rem;
+  font-weight: 400; color: var(--text); line-height: 1.1;
+  margin-bottom: 1.5rem; letter-spacing: -0.02em;
+}
+.director-bio {
+  font-size: 0.95rem; color: var(--text-dim); line-height: 1.9;
+  font-weight: 300; margin-bottom: 2rem;
+}
+.director-tags { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 2rem; }
+.director-tag {
+  font-size: 0.72rem; padding: 0.3rem 0.8rem; border-radius: 100px;
+  border: 1px solid var(--border); color: var(--text-muted);
+  letter-spacing: 0.05em;
+}
+
+/* Social links */
+.social-row { display: flex; gap: 0.8rem; flex-wrap: wrap; }
+.social-btn {
+  display: flex; align-items: center; gap: 0.5rem;
+  padding: 0.6rem 1.2rem; border-radius: 100px;
+  border: 1px solid var(--border-subtle); background: transparent;
+  color: var(--text-dim); text-decoration: none; font-size: 0.8rem;
+  transition: all 0.3s; cursor: pointer;
+}
+.social-btn:hover { border-color: var(--tangerine); color: var(--tangerine); }
+.social-btn i { font-size: 1rem; }
+.social-btn.linkedin:hover { border-color: #0077B5; color: #0077B5; }
+.social-btn.twitter:hover { border-color: #1DA1F2; color: #1DA1F2; }
+.social-btn.facebook:hover { border-color: #1877F2; color: #1877F2; }
+.social-btn.instagram:hover { border-color: #E1306C; color: #E1306C; }
+.social-btn.tiktok:hover { border-color: #69C9D0; color: #69C9D0; }
+.social-btn.whatsapp:hover { border-color: #25D366; color: #25D366; }
+.social-btn.youtube:hover { border-color: #FF0000; color: #FF0000; }
+
+/* ─── SOCIAL MEDIA SECTION ─── */
+.social-section { background: var(--bg2); border-top: 1px solid var(--border-subtle); }
+.social-grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 1rem;
+}
+.social-card {
+  background: var(--bg); border: 1px solid var(--border-subtle);
+  border-radius: 14px; padding: 1.8rem 1.2rem; text-align: center;
+  text-decoration: none; color: var(--text-dim);
+  transition: all 0.3s; display: block;
+}
+.social-card i { font-size: 2rem; display: block; margin-bottom: 0.8rem; transition: transform 0.3s; }
+.social-card span { font-size: 0.82rem; font-weight: 400; }
+.social-card:hover { transform: translateY(-4px); }
+.social-card.linkedin:hover { border-color: #0077B5; color: #0077B5; background: rgba(0,119,181,0.05); }
+.social-card.twitter:hover { border-color: #1DA1F2; color: #1DA1F2; background: rgba(29,161,242,0.05); }
+.social-card.facebook:hover { border-color: #1877F2; color: #1877F2; background: rgba(24,119,242,0.05); }
+.social-card.instagram:hover { border-color: #E1306C; color: #E1306C; background: rgba(225,48,108,0.05); }
+.social-card.tiktok:hover { border-color: #69C9D0; color: #69C9D0; background: rgba(105,201,208,0.05); }
+.social-card.whatsapp:hover { border-color: #25D366; color: #25D366; background: rgba(37,211,102,0.05); }
+.social-card.youtube:hover { border-color: #FF0000; color: #FF0000; background: rgba(255,0,0,0.05); }
+.social-card:hover i { transform: scale(1.15) rotate(-5deg); }
+
+@media (max-width: 768px) {
+  .mission-grid { grid-template-columns: 1fr; gap: 3rem; }
+  .director-display { grid-template-columns: 1fr; gap: 2rem; }
+  .director-avatar { max-width: 200px; margin: 0 auto; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="mainNav">
+  <a href="index.html" class="nav-logo">
+    <div class="nav-logo-mark">Z</div>
+    <span class="nav-logo-text">Zinari Ventures</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="products.html">Products</a></li>
+    <li><a href="coffee.html">Coffee</a></li>
+    <li><a href="consulting.html">Consulting</a></li>
+    <li><a href="about.html" class="active">About</a></li>
+    <li><a href="index.html#contact">Contact</a></li>
+  </ul>
+  <div style="display:flex;align-items:center;gap:0.8rem;">
+    <a href="index.html#contact" class="btn-zin btn-fill" style="padding:0.6rem 1.3rem;font-size:0.78rem;">Get in Touch</a>
+    <button class="theme-toggle" onclick="toggleTheme()" aria-label="Toggle theme">☀</button>
+    <button class="hamburger" id="hamburger" onclick="toggleMobileMenu()" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<div class="mobile-menu" id="mobileMenu">
+  <a href="products.html">Products</a>
+  <a href="coffee.html">Coffee</a>
+  <a href="consulting.html">Consulting</a>
+  <a href="about.html">About</a>
+  <a href="index.html#contact">Contact</a>
+</div>
+
+<!-- PAGE HEADER -->
+<div class="page-header">
+  <div class="page-header-inner">
+    <div class="breadcrumb"><a href="index.html">Home</a> / About</div>
+    <h1>Rooted in <em>Kenya,</em><br>built for quality.</h1>
+    <p class="sub">Zinari Ventures is a Nairobi-based agriculture and technology firm sourcing premium produce and coffee from Kenyan farms, cooperatives, and our own operations.</p>
+  </div>
+</div>
+
+<!-- MISSION -->
+<section class="mission-section">
+  <div class="section-inner" style="max-width:1200px;margin:0 auto;">
+    <div class="mission-grid">
+      <div>
+        <div class="section-eyebrow reveal">Our Mission</div>
+        <h2 class="section-title reveal">What we <em>stand for.</em></h2>
+        <div class="mission-quote reveal">
+          "To connect Kenyan farms with markets — fairly, transparently, and with an uncompromising standard of quality."
+        </div>
+        <p style="font-size:0.9rem;color:var(--text-dim);line-height:1.8;font-weight:300;" class="reveal">
+          We are a commercial bridge between the farm and the consumer. We work directly with cooperatives, farmer groups, and our own farm to source the best Kenya has to offer — and we bring it to market through responsible, quality-first supply chains.
+        </p>
+      </div>
+      <div class="mission-vals">
+        <div class="mission-val reveal">
+          <span class="mv-icon">🌱</span>
+          <div class="mv-text"><h5>Farm-First Sourcing</h5><p>Every product is sourced directly from farms and cooperatives. We cut out unnecessary layers and keep the relationship with the grower at the centre.</p></div>
+        </div>
+        <div class="mission-val reveal" style="transition-delay:0.1s;">
+          <span class="mv-icon">✅</span>
+          <div class="mv-text"><h5>Uncompromising Quality</h5><p>Every batch is inspected before it moves. We apply a strict quality standard across all products — no exceptions for any client or order size.</p></div>
+        </div>
+        <div class="mission-val reveal" style="transition-delay:0.2s;">
+          <span class="mv-icon">🤝</span>
+          <div class="mv-text"><h5>Fair to Farmers</h5><p>We pay fair prices and build long-term partnerships. We believe sustainable agriculture begins with sustainable farmer livelihoods.</p></div>
+        </div>
+        <div class="mission-val reveal" style="transition-delay:0.3s;">
+          <span class="mv-icon">🚀</span>
+          <div class="mv-text"><h5>Technology-Backed Operations</h5><p>We apply digital systems to our own business and advise clients to do the same — making agriculture more efficient and data-informed.</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STORY -->
+<section class="story-section">
+  <div class="story-inner">
+    <div class="section-eyebrow reveal">Our Story</div>
+    <h2 class="section-title reveal">Where we <em>come from.</em></h2>
+    <div class="story-body reveal" style="transition-delay:0.1s;">
+      <p>
+        Zinari Ventures was born from a simple observation: <strong>Kenya grows some of the finest produce and coffee in the world, but growers often receive too little of its value.</strong> Supply chains are long, middlemen are many, and the farmer at the end of the chain is often the last to benefit.
+      </p>
+      <p>
+        We built Zinari to change that model — starting with the products we believed in most. We entered commercial agreements with cooperatives like the <em>Wachukuzi Planters Union</em> to process, package, and sell their coffee directly, ensuring the farmers received a meaningful share of the final price. We did the same for fruits and vegetables — building direct relationships with farms across Kenya, from Meru to Naivasha, from Thika to Western Kenya.
+      </p>
+      <p>
+        We also started our own operations: a farm producing vegetables, and a poultry unit producing chickens and eggs. <strong>This isn't just theory for us — we are farmers too.</strong> We understand the inputs, the cycles, the risks, and the rewards. That's what makes our consulting different.
+      </p>
+      <p>
+        Today, Zinari Ventures is a technology and agriculture firm offering three things: <em>quality produce and coffee,</em> <em>expert consulting,</em> and a commitment to being a business that Kenya's farming community can trust. We are a proud subsidiary of <strong>Robin Investments Group Inc.</strong>
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- DIRECTORS -->
+<section class="directors-section">
+  <div class="section-inner" style="max-width:1200px;margin:0 auto;">
+    <div class="section-eyebrow reveal">Leadership</div>
+    <h2 class="section-title reveal">The people <em>behind Zinari.</em></h2>
+    <p class="section-intro reveal">Three directors leading our work across agriculture, operations, and marketing — all deeply committed to building a business that serves Kenya.</p>
+
+    <div class="directors-nav reveal">
+      <button class="dir-nav-btn active" onclick="showDirector('victor', this)">Victor Maina</button>
+      <button class="dir-nav-btn" onclick="showDirector('elijah', this)">Elijah Mugo</button>
+      <button class="dir-nav-btn" onclick="showDirector('moureen', this)">Moureen Maina</button>
+    </div>
+
+    <!-- Victor Maina -->
+    <div class="director-panel active" id="dir-victor">
+      <div class="director-display">
+        <div>
+          <div class="director-avatar">
+            <span class="director-avatar-initials">VM</span>
+          </div>
+        </div>
+        <div class="director-info">
+          <span class="director-role">Chief Executive Officer</span>
+          <h3 class="director-name">Victor Maina</h3>
+          <p class="director-bio">
+            Victor is the founding CEO of Zinari Ventures and the driving force behind its vision. With deep roots in Kenyan agriculture and a strong commercial background, he leads the company's overall strategy, farmer partnerships, and growth. He oversees the cooperative relationships at the heart of Zinari's supply model — including the Wachukuzi Planters Union — and ensures that every business decision aligns with the firm's commitment to quality and fair dealing.
+          </p>
+          <p class="director-bio">
+            Victor's approach to business is practical and people-centred: build real relationships with farmers, maintain an uncompromising product standard, and grow the business by growing the value for everyone in the chain. He also leads the organisation's agri-consulting engagements.
+          </p>
+          <div class="director-tags">
+            <span class="director-tag">Strategic Leadership</span>
+            <span class="director-tag">Agribusiness</span>
+            <span class="director-tag">Co-op Management</span>
+            <span class="director-tag">Agriculture Consulting</span>
+          </div>
+          <div class="social-row">
+            <a href="#" class="social-btn linkedin"><i class='bx bxl-linkedin'></i> LinkedIn</a>
+            <a href="#" class="social-btn twitter"><i class='bx bxl-twitter'></i> Twitter/X</a>
+            <a href="https://wa.me/254700000000" target="_blank" class="social-btn whatsapp"><i class='bx bxl-whatsapp'></i> WhatsApp</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Elijah Mugo -->
+    <div class="director-panel" id="dir-elijah">
+      <div class="director-display">
+        <div>
+          <div class="director-avatar">
+            <span class="director-avatar-initials">EM</span>
+          </div>
+        </div>
+        <div class="director-info">
+          <span class="director-role">Director of Business Development & Operations</span>
+          <h3 class="director-name">Elijah Mugo</h3>
+          <p class="director-bio">
+            Elijah heads business development and operations at Zinari, bridging the gap between the field and the marketplace. He manages day-to-day supply chain coordination, ensures products move from farm to client smoothly, and leads the company's growth into new markets and partnerships. His work spans logistics, quality assurance, and identifying new business opportunities for the firm.
+          </p>
+          <p class="director-bio">
+            With hands-on experience in both agricultural and business operations, Elijah brings the operational discipline that keeps Zinari's high product standard consistent at scale. He also leads the firm's technology consulting practice, helping agribusinesses and SMEs digitise and optimise their operations.
+          </p>
+          <div class="director-tags">
+            <span class="director-tag">Operations Management</span>
+            <span class="director-tag">Business Development</span>
+            <span class="director-tag">Supply Chain</span>
+            <span class="director-tag">Technology Consulting</span>
+          </div>
+          <div class="social-row">
+            <a href="#" class="social-btn linkedin"><i class='bx bxl-linkedin'></i> LinkedIn</a>
+            <a href="#" class="social-btn twitter"><i class='bx bxl-twitter'></i> Twitter/X</a>
+            <a href="https://wa.me/254700000000" target="_blank" class="social-btn whatsapp"><i class='bx bxl-whatsapp'></i> WhatsApp</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Moureen Maina -->
+    <div class="director-panel" id="dir-moureen">
+      <div class="director-display">
+        <div>
+          <div class="director-avatar">
+            <span class="director-avatar-initials">MM</span>
+          </div>
+        </div>
+        <div class="director-info">
+          <span class="director-role">Director of Marketing & Business Administration</span>
+          <h3 class="director-name">Moureen Maina</h3>
+          <p class="director-bio">
+            Moureen leads Zinari's marketing and business administration. She shapes the company's brand voice, manages customer relationships, and drives sales and marketing across all product lines — from fresh produce to Kenyan coffee. She is the architect of how Zinari presents itself to the world and how it builds loyalty with the customers and partners who trust the brand.
+          </p>
+          <p class="director-bio">
+            On the administration side, Moureen ensures the business runs with financial discipline and operational clarity. She oversees bookkeeping, compliance, and the administrative systems that support Zinari's growing operations — and leads the firm's financial and accounting consulting services.
+          </p>
+          <div class="director-tags">
+            <span class="director-tag">Marketing & Brand</span>
+            <span class="director-tag">Business Administration</span>
+            <span class="director-tag">Finance & Accounting</span>
+            <span class="director-tag">Client Relations</span>
+          </div>
+          <div class="social-row">
+            <a href="#" class="social-btn linkedin"><i class='bx bxl-linkedin'></i> LinkedIn</a>
+            <a href="#" class="social-btn instagram"><i class='bx bxl-instagram'></i> Instagram</a>
+            <a href="https://wa.me/254700000000" target="_blank" class="social-btn whatsapp"><i class='bx bxl-whatsapp'></i> WhatsApp</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- SOCIAL MEDIA -->
+<section class="social-section">
+  <div class="section-inner" style="max-width:1200px;margin:0 auto;">
+    <div class="section-eyebrow reveal center" style="justify-content:center;">Follow Us</div>
+    <h2 class="section-title reveal" style="text-align:center;max-width:500px;margin:0 auto 0.8rem;">Find us on <em>social media.</em></h2>
+    <p style="text-align:center;font-size:0.9rem;color:var(--text-dim);font-weight:300;margin-bottom:3rem;" class="reveal">Stay up to date with our latest produce, coffee drops, and agribusiness insights.</p>
+
+    <div class="social-grid">
+      <a href="#" class="social-card facebook reveal">
+        <i class='bx bxl-facebook'></i>
+        <span>Facebook</span>
+      </a>
+      <a href="#" class="social-card instagram reveal" style="transition-delay:0.05s;">
+        <i class='bx bxl-instagram'></i>
+        <span>Instagram</span>
+      </a>
+      <a href="#" class="social-card twitter reveal" style="transition-delay:0.1s;">
+        <i class='bx bxl-twitter'></i>
+        <span>Twitter / X</span>
+      </a>
+      <a href="#" class="social-card tiktok reveal" style="transition-delay:0.15s;">
+        <i class='bx bxl-tiktok'></i>
+        <span>TikTok</span>
+      </a>
+      <a href="#" class="social-card linkedin reveal" style="transition-delay:0.2s;">
+        <i class='bx bxl-linkedin'></i>
+        <span>LinkedIn</span>
+      </a>
+      <a href="https://wa.me/254700000000" target="_blank" class="social-card whatsapp reveal" style="transition-delay:0.25s;">
+        <i class='bx bxl-whatsapp'></i>
+        <span>WhatsApp</span>
+      </a>
+      <a href="#" class="social-card youtube reveal" style="transition-delay:0.3s;">
+        <i class='bx bxl-youtube'></i>
+        <span>YouTube</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-main">
+    <div class="footer-brand">
+      <a href="index.html" class="nav-logo">
+        <div class="nav-logo-mark">Z</div>
+        <span class="nav-logo-text">Zinari Ventures</span>
+      </a>
+      <span class="footer-tagline-hand">From Kenyan soil, with pride.</span>
+      <p class="footer-blurb">A technology and agriculture firm dealing in fresh produce and authentic Kenyan coffee — with expert consulting in agriculture, finance, and tech.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Products</h4>
+      <ul>
+        <li><a href="products.html">Fruits & Vegetables</a></li>
+        <li><a href="products.html">Poultry</a></li>
+        <li><a href="coffee.html">Kenyan Coffee</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Company</h4>
+      <ul>
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="consulting.html">Consulting</a></li>
+        <li><a href="index.html#contact">Contact</a></li>
+      </ul>
+    </div>
+    <div class="footer-contact footer-col">
+      <h4>Contact</h4>
+      <div class="footer-contact-item">
+        <span class="footer-contact-icon"><i class='bx bx-map'></i></span>
+        <div><span class="footer-contact-label">Location</span><span class="footer-contact-value">Nairobi, Kenya</span></div>
+      </div>
+      <div class="footer-contact-item">
+        <span class="footer-contact-icon"><i class='bx bx-envelope'></i></span>
+        <div><span class="footer-contact-label">Email</span><span class="footer-contact-value">hello@zinariventures.co.ke</span></div>
+      </div>
+      <div class="footer-map">
+        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d255282.35853743755!2d36.70730199999999!3d-1.3031934!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x182f1172d84d49a7%3A0xf7cf0254b297924c!2sNairobi!5e0!3m2!1sen!2ske!4v1700000000000!5m2!1sen!2ske" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="footer-bottom-left">© 2024 Zinari Ventures. All rights reserved.</div>
+    <div class="footer-bottom-right">
+      <a href="pages/privacy.html">Privacy Policy</a>
+      <span class="footer-divider">|</span>
+      <a href="pages/terms.html">Terms of Service</a>
+      <span class="footer-divider">|</span>
+      <span style="color:var(--text-muted);">A subsidiary of Robin Investments Group Inc.</span>
+    </div>
+  </div>
+</footer>
+
+<script src="main.js"></script>
+<script>
+function showDirector(id, btn) {
+  document.querySelectorAll('.director-panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.dir-nav-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('dir-' + id).classList.add('active');
+  btn.classList.add('active');
+}
+</script>
+</body>
+</html>

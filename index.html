@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Zinari Ventures — From Kenyan Soil</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,700;1,400;1,500&family=Inter:wght@300;400;500&family=Caveat:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css">
+<link rel="stylesheet" href="main.css">
+<style>
+/* ─── HERO ─── */
+.hero {
+  min-height: 100vh;
+  display: flex; flex-direction: column;
+  justify-content: center; align-items: flex-start;
+  padding: 0 2.5rem;
+  overflow: hidden; position: relative;
+}
+.produce-bg {
+  position: absolute; inset: 0; pointer-events: none; z-index: 0; overflow: hidden;
+}
+.float-item {
+  position: absolute; font-size: var(--fs, 2.5rem); opacity: 0.07;
+  animation: floatDrift var(--dur, 12s) ease-in-out infinite;
+  animation-delay: var(--delay, 0s);
+}
+[data-theme="light"] .float-item { opacity: 0.1; }
+@keyframes floatDrift {
+  0%   { transform: translateY(0px) rotate(var(--rot-s, -8deg)); }
+  50%  { transform: translateY(var(--drift, -30px)) rotate(var(--rot-e, 8deg)); }
+  100% { transform: translateY(0px) rotate(var(--rot-s, -8deg)); }
+}
+.hero-badge {
+  font-family: 'Caveat', cursive; font-size: 1rem; color: var(--tangerine);
+  margin-bottom: 1.2rem; display: flex; align-items: center; gap: 0.7rem;
+  opacity: 0; animation: fadeUp 0.8s ease 0.2s forwards; z-index: 1; position: relative;
+}
+.hero-badge::before {
+  content: ''; display: inline-block; width: 28px; height: 2px;
+  background: var(--tangerine); border-radius: 2px;
+}
+h1.hero-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(2.8rem, 7vw, 6rem);
+  font-weight: 400; line-height: 1.05;
+  letter-spacing: -0.03em; max-width: 700px;
+  z-index: 1; position: relative;
+  opacity: 0; animation: fadeUp 0.9s ease 0.35s forwards;
+}
+h1.hero-title em { font-style: italic; color: var(--tangerine); display: block; }
+.hero-sub {
+  max-width: 460px; margin-top: 1.5rem;
+  font-size: 0.97rem; color: var(--text-dim); line-height: 1.85; font-weight: 300;
+  z-index: 1; position: relative;
+  opacity: 0; animation: fadeUp 0.9s ease 0.5s forwards;
+}
+.hero-cta-row {
+  display: flex; gap: 1rem; margin-top: 2rem; flex-wrap: wrap;
+  z-index: 1; position: relative;
+  opacity: 0; animation: fadeUp 0.9s ease 0.65s forwards;
+}
+.scroll-cue {
+  position: absolute; bottom: 2.5rem; left: 2.5rem;
+  display: flex; align-items: center; gap: 0.8rem;
+  font-size: 0.7rem; letter-spacing: 0.2em; text-transform: uppercase;
+  color: var(--text-muted); z-index: 1;
+  opacity: 0; animation: fadeUp 1s ease 1.2s forwards;
+}
+.scroll-line {
+  width: 40px; height: 1px; background: var(--text-muted); position: relative; overflow: hidden;
+}
+.scroll-line::after {
+  content: ''; position: absolute; top: 0; left: -100%; width: 100%; height: 100%;
+  background: var(--tangerine);
+  animation: scrollSlide 2.5s ease-in-out 1.5s infinite;
+}
+@keyframes scrollSlide {
+  0% { left: -100%; } 50% { left: 100%; } 100% { left: 100%; }
+}
+
+/* ─── OVERVIEW CARDS ─── */
+.overview-section { background: var(--bg2); border-top: 1px solid var(--border-subtle); }
+.overview-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem;
+  max-width: 1200px; margin: 0 auto;
+}
+.overview-card {
+  background: var(--bg); border: 1px solid var(--border-subtle);
+  border-radius: 16px; padding: 2.5rem 2rem;
+  text-decoration: none; color: var(--text);
+  transition: transform 0.3s, border-color 0.3s, box-shadow 0.3s;
+  display: block; position: relative; overflow: hidden;
+}
+.overview-card::before {
+  content: ''; position: absolute; inset: 0; border-radius: 16px;
+  background: radial-gradient(circle at 50% 0%, var(--tangerine-dim), transparent 70%);
+  opacity: 0; transition: opacity 0.4s;
+}
+.overview-card:hover { transform: translateY(-6px); border-color: var(--border); box-shadow: 0 16px 40px rgba(0,0,0,0.2); }
+.overview-card:hover::before { opacity: 1; }
+.overview-icon { font-size: 2.2rem; display: block; margin-bottom: 1.2rem; }
+.overview-title {
+  font-family: 'Playfair Display', serif; font-size: 1.3rem; font-weight: 500;
+  margin-bottom: 0.6rem; color: var(--text);
+}
+.overview-desc { font-size: 0.85rem; color: var(--text-dim); line-height: 1.7; font-weight: 300; }
+.overview-link {
+  display: flex; align-items: center; gap: 0.4rem;
+  margin-top: 1.5rem; font-size: 0.8rem; color: var(--tangerine);
+  letter-spacing: 0.05em;
+}
+
+/* ─── PRODUCE PREVIEW ─── */
+.produce-preview { border-top: 1px solid var(--border-subtle); }
+.produce-preview .section-inner { max-width: 1200px; margin: 0 auto; }
+.preview-grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 1.2rem;
+  margin-bottom: 2.5rem;
+}
+.preview-card {
+  background: var(--surface); border: 1px solid var(--border-subtle);
+  border-radius: 14px; padding: 1.5rem 1.2rem;
+  transition: transform 0.3s, border-color 0.3s;
+  text-align: center;
+}
+.preview-card:hover { transform: translateY(-4px); border-color: var(--border); }
+.preview-emoji { font-size: 2.2rem; display: block; margin-bottom: 0.8rem; }
+.preview-name {
+  font-family: 'Playfair Display', serif; font-size: 0.95rem;
+  color: var(--text); margin-bottom: 0.3rem;
+}
+.preview-note { font-size: 0.75rem; color: var(--text-dim); }
+
+/* ─── COFFEE TEASER ─── */
+.coffee-teaser {
+  background: #100B06 !important;
+  border-top: 1px solid rgba(245,200,66,0.1);
+  padding: 5rem 2.5rem;
+}
+.coffee-teaser-inner {
+  max-width: 1200px; margin: 0 auto;
+  display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center;
+}
+.coffee-teaser .section-eyebrow { color: var(--harvest); }
+.coffee-teaser .section-eyebrow::before { background: var(--harvest); }
+.coffee-teaser .section-title, .coffee-teaser h2 { color: #F7F4EE; }
+.coffee-teaser .section-title em, .coffee-teaser h2 em { color: var(--harvest); }
+.coffee-teaser .section-intro { color: rgba(247,244,238,0.6); }
+.steam-container { display: flex; gap: 8px; justify-content: center; margin-bottom: 1.5rem; }
+.steam {
+  width: 4px; background: rgba(245,200,66,0.3); border-radius: 4px;
+  animation: steamRise 2.5s ease-in-out infinite;
+}
+.steam:first-child { height: 40px; }
+.steam:nth-child(2) { animation-delay: 0.4s; height: 30px; }
+.steam:nth-child(3) { animation-delay: 0.8s; height: 20px; }
+@keyframes steamRise {
+  0% { transform: scaleY(1) translateY(0); opacity: 0.3; }
+  50% { transform: scaleY(1.5) translateY(-8px); opacity: 0.6; }
+  100% { transform: scaleY(1) translateY(0); opacity: 0.3; }
+}
+.coffee-origin-badge {
+  font-family: 'Caveat', cursive; font-size: 1.4rem; color: var(--harvest);
+  text-align: center; padding: 2rem;
+  border: 1px solid rgba(245,200,66,0.2); border-radius: 16px;
+  background: rgba(245,200,66,0.05); line-height: 1.5;
+  margin-bottom: 1.5rem;
+}
+.coffee-origin-badge strong { display: block; font-size: 3rem; margin-bottom: 0.3rem; }
+.coffee-regions {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 0.8rem;
+}
+.region-pill {
+  text-align: center; padding: 0.9rem;
+  border: 1px solid rgba(245,200,66,0.15); border-radius: 10px;
+  background: rgba(245,200,66,0.04);
+}
+.region-name { font-family: 'Playfair Display', serif; font-size: 0.9rem; color: #F7F4EE; display: block; margin-bottom: 0.15rem; }
+.region-note { font-size: 0.7rem; color: rgba(247,244,238,0.4); }
+
+/* ─── WHY TEASER ─── */
+.why-teaser { border-top: 1px solid var(--border-subtle); background: var(--bg); }
+.why-teaser .section-inner { max-width: 1200px; margin: 0 auto; }
+.why-stats {
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem; margin-top: 3rem;
+}
+.why-stat {
+  text-align: center; padding: 2rem 1rem;
+  border: 1px solid var(--border-subtle); border-radius: 14px;
+  background: var(--surface); transition: border-color 0.3s, transform 0.3s;
+}
+.why-stat:hover { border-color: var(--border); transform: translateY(-4px); }
+.why-stat.accent { background: var(--tangerine); border-color: transparent; }
+.why-stat-num {
+  font-family: 'Playfair Display', serif; font-size: 2.5rem; font-weight: 700;
+  color: var(--tangerine); display: block; margin-bottom: 0.4rem;
+}
+.why-stat.accent .why-stat-num { color: white; }
+.why-stat-label { font-size: 0.78rem; color: var(--text-dim); line-height: 1.4; }
+.why-stat.accent .why-stat-label { color: rgba(255,255,255,0.85); }
+
+@media (max-width: 768px) {
+  .hero { min-height: 100svh; padding: 0 1.5rem; }
+  h1.hero-title { font-size: 2.8rem; }
+  .overview-grid { grid-template-columns: 1fr; }
+  .coffee-teaser-inner { grid-template-columns: 1fr; gap: 3rem; }
+  .why-stats { grid-template-columns: 1fr 1fr; }
+  .preview-grid { grid-template-columns: repeat(2, 1fr); }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="mainNav">
+  <a href="index.html" class="nav-logo">
+    <div class="nav-logo-mark">Z</div>
+    <span class="nav-logo-text">Zinari Ventures</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="products.html">Products</a></li>
+    <li><a href="coffee.html">Coffee</a></li>
+    <li><a href="consulting.html">Consulting</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="index.html#contact">Contact</a></li>
+  </ul>
+  <div style="display:flex;align-items:center;gap:0.8rem;">
+    <a href="products.html" class="btn-zin btn-fill" style="padding:0.6rem 1.3rem;font-size:0.78rem;">Order Now</a>
+    <button class="theme-toggle" onclick="toggleTheme()" aria-label="Toggle theme">☀</button>
+    <button class="hamburger" id="hamburger" onclick="toggleMobileMenu()" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobileMenu">
+  <a href="products.html">Products</a>
+  <a href="coffee.html">Coffee</a>
+  <a href="consulting.html">Consulting</a>
+  <a href="about.html">About</a>
+  <a href="index.html#contact">Contact</a>
+</div>
+
+<!-- HERO -->
+<section class="hero" id="top">
+  <div class="produce-bg" aria-hidden="true">
+    <span class="float-item" style="--fs:4rem;--dur:14s;--delay:0s;--drift:-40px;--rot-s:-10deg;--rot-e:10deg;top:15%;left:8%;">🍌</span>
+    <span class="float-item" style="--fs:3rem;--dur:11s;--delay:2s;--drift:-25px;--rot-s:5deg;--rot-e:-5deg;top:25%;right:12%;">🍊</span>
+    <span class="float-item" style="--fs:5rem;--dur:16s;--delay:1s;--drift:-50px;--rot-s:-6deg;--rot-e:12deg;top:60%;left:15%;">🥑</span>
+    <span class="float-item" style="--fs:2.8rem;--dur:13s;--delay:3s;--drift:-30px;--rot-s:8deg;--rot-e:-8deg;top:70%;right:8%;">🍋</span>
+    <span class="float-item" style="--fs:3.5rem;--dur:10s;--delay:0.5s;--drift:-20px;--rot-s:-4deg;--rot-e:4deg;top:40%;right:25%;">🫚</span>
+    <span class="float-item" style="--fs:2.5rem;--dur:12s;--delay:4s;--drift:-35px;--rot-s:12deg;--rot-e:-6deg;bottom:20%;left:35%;">☕</span>
+    <span class="float-item" style="--fs:3rem;--dur:15s;--delay:1.5s;--drift:-28px;--rot-s:-8deg;--rot-e:8deg;top:12%;right:40%;">🌿</span>
+    <span class="float-item" style="--fs:3.8rem;--dur:11s;--delay:5s;--drift:-22px;--rot-s:6deg;--rot-e:-10deg;bottom:30%;right:20%;">🍑</span>
+  </div>
+
+  <div class="hero-badge">From Kenyan Soil</div>
+
+  <h1 class="hero-title">
+    Fresh. Grown.<br>
+    <em>Authentically</em>
+    Kenyan.
+  </h1>
+
+  <p class="hero-sub">
+    Premium fruits, vegetables, and authentic single-origin Kenyan coffee — sourced directly from cooperatives and farms, delivered with care. Backed by expert consulting in agriculture, finance, and technology.
+  </p>
+
+  <div class="hero-cta-row">
+    <a href="products.html" class="btn-zin btn-fill">Explore Products</a>
+    <a href="coffee.html" class="btn-zin btn-ghost">Our Coffee</a>
+    <a href="consulting.html" class="btn-zin btn-ghost">Consulting</a>
+  </div>
+
+  <div class="scroll-cue">
+    <div class="scroll-line"></div>
+    Scroll to explore
+  </div>
+</section>
+
+<!-- MARQUEE STRIP -->
+<div class="strip" aria-hidden="true">
+  <div class="strip-inner">
+    <span>Plantains</span><span class="dot">·</span>
+    <span>Bananas</span><span class="dot">·</span>
+    <span>Oranges</span><span class="dot">·</span>
+    <span>Avocados</span><span class="dot">·</span>
+    <span>Authentic Kenyan Coffee</span><span class="dot">·</span>
+    <span>Fresh Vegetables</span><span class="dot">·</span>
+    <span>Finance Consulting</span><span class="dot">·</span>
+    <span>AgriTech</span><span class="dot">·</span>
+    <span>Poultry</span><span class="dot">·</span>
+    <span>Sukuma Wiki</span><span class="dot">·</span>
+    <span>Plantains</span><span class="dot">·</span>
+    <span>Bananas</span><span class="dot">·</span>
+    <span>Oranges</span><span class="dot">·</span>
+    <span>Avocados</span><span class="dot">·</span>
+    <span>Authentic Kenyan Coffee</span><span class="dot">·</span>
+    <span>Fresh Vegetables</span><span class="dot">·</span>
+    <span>Finance Consulting</span><span class="dot">·</span>
+    <span>AgriTech</span><span class="dot">·</span>
+    <span>Poultry</span><span class="dot">·</span>
+    <span>Sukuma Wiki</span><span class="dot">·</span>
+  </div>
+</div>
+
+<!-- OVERVIEW CARDS -->
+<section class="overview-section">
+  <div class="overview-grid">
+    <a href="products.html" class="overview-card reveal">
+      <span class="overview-icon">🌾</span>
+      <div class="overview-title">Fresh Produce</div>
+      <p class="overview-desc">Fruits, vegetables, and poultry sourced from Kenyan farms and co-operatives — quality checked before every delivery.</p>
+      <div class="overview-link">Shop now <i class='bx bx-right-arrow-alt'></i></div>
+    </a>
+    <a href="coffee.html" class="overview-card reveal" style="transition-delay:0.1s">
+      <span class="overview-icon">☕</span>
+      <div class="overview-title">Kenyan Coffee</div>
+      <p class="overview-desc">AA grade, single-origin coffee from Central Highlands co-ops. Traceable from farm to your cup, processed and packaged by Zinari.</p>
+      <div class="overview-link">Discover coffee <i class='bx bx-right-arrow-alt'></i></div>
+    </a>
+    <a href="consulting.html" class="overview-card reveal" style="transition-delay:0.2s">
+      <span class="overview-icon">📊</span>
+      <div class="overview-title">Expert Consulting</div>
+      <p class="overview-desc">Agriculture, technology, and financial consulting grounded in real Kenyan agribusiness experience. We've built it — now we help you.</p>
+      <div class="overview-link">Learn more <i class='bx bx-right-arrow-alt'></i></div>
+    </a>
+  </div>
+</section>
+
+<!-- PRODUCE PREVIEW -->
+<section class="produce-preview">
+  <div class="section-inner">
+    <div class="section-eyebrow reveal">What We Grow & Source</div>
+    <h2 class="section-title reveal">Straight from the <em>farm.</em></h2>
+    <p class="section-intro reveal">Every product meets our strict quality standard before it reaches you. No exceptions.</p>
+
+    <div class="preview-grid">
+      <div class="preview-card reveal"><span class="preview-emoji">🍌</span><div class="preview-name">Plantains</div><div class="preview-note">Western Kenya</div></div>
+      <div class="preview-card reveal" style="transition-delay:0.05s"><span class="preview-emoji">🍌</span><div class="preview-name">Bananas</div><div class="preview-note">Multiple varieties</div></div>
+      <div class="preview-card reveal" style="transition-delay:0.1s"><span class="preview-emoji">🍊</span><div class="preview-name">Oranges</div><div class="preview-note">Meru & Kisii</div></div>
+      <div class="preview-card reveal" style="transition-delay:0.15s"><span class="preview-emoji">🥑</span><div class="preview-name">Avocados</div><div class="preview-note">Export grade</div></div>
+      <div class="preview-card reveal" style="transition-delay:0.2s"><span class="preview-emoji">🥬</span><div class="preview-name">Sukuma Wiki</div><div class="preview-note">Rift Valley</div></div>
+      <div class="preview-card reveal" style="transition-delay:0.25s"><span class="preview-emoji">🍅</span><div class="preview-name">Tomatoes</div><div class="preview-note">Thika & Mwea</div></div>
+      <div class="preview-card reveal" style="transition-delay:0.3s"><span class="preview-emoji">🐔</span><div class="preview-name">Poultry</div><div class="preview-note">Zinari Farms</div></div>
+      <div class="preview-card reveal" style="transition-delay:0.35s"><span class="preview-emoji">🧅</span><div class="preview-name">Onions & Garlic</div><div class="preview-note">Naivasha</div></div>
+    </div>
+    <div style="text-align:center;">
+      <a href="products.html" class="btn-zin btn-fill reveal">View All Products & Order</a>
+    </div>
+  </div>
+</section>
+
+<!-- COFFEE TEASER -->
+<section class="coffee-teaser">
+  <div class="coffee-teaser-inner">
+    <div class="coffee-content">
+      <div class="section-eyebrow reveal">Kenyan Coffee</div>
+      <h2 class="section-title reveal">The world's best <em>cup,</em> from Kenya.</h2>
+      <p class="section-intro reveal">
+        We source from the <strong style="color:#F7F4EE">Wachukuzi Planters Union</strong> and other highland co-ops in Nyeri and Kirinyaga — processing, packaging, and delivering on behalf of the farmers who grow it.
+      </p>
+      <a href="coffee.html" class="btn-zin btn-outline-harvest reveal">Explore Our Coffee Model</a>
+    </div>
+    <div class="coffee-art reveal" style="transition-delay:0.2s;display:flex;flex-direction:column;align-items:center;gap:1.5rem;">
+      <div class="steam-container">
+        <div class="steam"></div><div class="steam"></div><div class="steam"></div>
+      </div>
+      <div class="coffee-origin-badge">
+        <strong>☕</strong>
+        Authentic Kenyan Coffee<br>
+        <span style="font-size:0.95rem;opacity:0.8;">AA · AB · PB Grades</span>
+      </div>
+      <div class="coffee-regions">
+        <div class="region-pill reveal"><span class="region-name">Nyeri</span><span class="region-note">Bold & Bright</span></div>
+        <div class="region-pill reveal" style="transition-delay:0.1s"><span class="region-name">Kirinyaga</span><span class="region-note">Winey & Rich</span></div>
+        <div class="region-pill reveal" style="transition-delay:0.15s"><span class="region-name">Murang'a</span><span class="region-note">Berry & Citrus</span></div>
+        <div class="region-pill reveal" style="transition-delay:0.2s"><span class="region-name">Embu</span><span class="region-note">Balanced & Sweet</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY TEASER -->
+<section class="why-teaser">
+  <div class="section-inner">
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center;margin-bottom:3rem;">
+      <div>
+        <div class="section-eyebrow reveal">Why Zinari</div>
+        <h2 class="section-title reveal">Rooted in <em>Kenya,</em> built for quality.</h2>
+        <p class="section-intro reveal" style="margin-bottom:1.5rem;">
+          We are not just a middleman. Zinari sources from co-ops and farmer partnerships, maintains its own farm and poultry operations, and applies a strict quality standard to everything we supply.
+        </p>
+        <a href="about.html" class="btn-zin btn-ghost reveal">Meet the Team</a>
+      </div>
+      <div>
+        <div class="why-stats">
+          <div class="why-stat reveal">
+            <span class="why-stat-num">10+</span>
+            <span class="why-stat-label">Varieties of fruits & vegetables</span>
+          </div>
+          <div class="why-stat accent reveal" style="transition-delay:0.1s">
+            <span class="why-stat-num">KE</span>
+            <span class="why-stat-label">100% Kenyan sourced produce</span>
+          </div>
+          <div class="why-stat reveal" style="transition-delay:0.2s">
+            <span class="why-stat-num">3</span>
+            <span class="why-stat-label">Consulting disciplines</span>
+          </div>
+          <div class="why-stat reveal" style="transition-delay:0.3s">
+            <span class="why-stat-num">☕</span>
+            <span class="why-stat-label">AA grade coffee direct from co-ops</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT SECTION -->
+<section id="contact" style="border-top:1px solid var(--border-subtle);padding:5rem 2.5rem;">
+  <div class="section-inner" style="max-width:1200px;margin:0 auto;">
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:start;">
+      <div>
+        <div class="section-eyebrow reveal">Reach Us</div>
+        <h2 class="section-title reveal">Order, enquire, or <em>partner with us.</em></h2>
+        <p class="section-intro reveal">Whether you're a wholesaler, restaurant, individual customer, or looking for consulting — we'd love to hear from you.</p>
+
+        <div style="display:flex;flex-direction:column;gap:1.2rem;" class="reveal">
+          <div style="display:flex;gap:1rem;align-items:flex-start;">
+            <span style="color:var(--tangerine);font-size:1.2rem;margin-top:0.1rem;"><i class='bx bx-map'></i></span>
+            <div>
+              <div style="font-size:0.68rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--text-muted);margin-bottom:0.2rem;">Location</div>
+              <div style="font-family:'Playfair Display',serif;color:var(--text);">Nairobi, Kenya</div>
+            </div>
+          </div>
+          <div style="display:flex;gap:1rem;align-items:flex-start;">
+            <span style="color:var(--tangerine);font-size:1.2rem;margin-top:0.1rem;"><i class='bx bx-envelope'></i></span>
+            <div>
+              <div style="font-size:0.68rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--text-muted);margin-bottom:0.2rem;">Email</div>
+              <div style="font-family:'Playfair Display',serif;color:var(--text);">hello@zinariventures.co.ke</div>
+            </div>
+          </div>
+          <div style="display:flex;gap:1rem;align-items:flex-start;">
+            <span style="color:var(--tangerine);font-size:1.2rem;margin-top:0.1rem;"><i class='bx bx-phone'></i></span>
+            <div>
+              <div style="font-size:0.68rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--text-muted);margin-bottom:0.2rem;">Phone / WhatsApp</div>
+              <div style="font-family:'Playfair Display',serif;color:var(--text);">+254 700 000 000</div>
+            </div>
+          </div>
+          <div style="display:flex;gap:1rem;align-items:flex-start;">
+            <span style="color:var(--tangerine);font-size:1.2rem;margin-top:0.1rem;"><i class='bx bx-buildings'></i></span>
+            <div>
+              <div style="font-size:0.68rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--text-muted);margin-bottom:0.2rem;">Part of</div>
+              <div style="font-family:'Playfair Display',serif;color:var(--tangerine);">Robin Investments Group Inc.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="reveal" style="transition-delay:0.2s;">
+        <div style="display:flex;flex-direction:column;gap:1rem;">
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;">
+            <div style="display:flex;flex-direction:column;gap:0.4rem;">
+              <label style="font-size:0.72rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--text-muted);">Your Name</label>
+              <input id="c-name" type="text" placeholder="Jane Mwangi" style="background:var(--surface);border:1px solid var(--border-subtle);border-radius:10px;padding:0.85rem 1rem;color:var(--text);font-family:'Inter',sans-serif;font-size:0.9rem;font-weight:300;outline:none;transition:border-color 0.3s;width:100%;" onfocus="this.style.borderColor='var(--tangerine)'" onblur="this.style.borderColor='var(--border-subtle)'">
+            </div>
+            <div style="display:flex;flex-direction:column;gap:0.4rem;">
+              <label style="font-size:0.72rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--text-muted);">Phone / Email</label>
+              <input id="c-contact" type="text" placeholder="+254 7xx xxx xxx" style="background:var(--surface);border:1px solid var(--border-subtle);border-radius:10px;padding:0.85rem 1rem;color:var(--text);font-family:'Inter',sans-serif;font-size:0.9rem;font-weight:300;outline:none;transition:border-color 0.3s;width:100%;" onfocus="this.style.borderColor='var(--tangerine)'" onblur="this.style.borderColor='var(--border-subtle)'">
+            </div>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:0.4rem;">
+            <label style="font-size:0.72rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--text-muted);">I'm interested in</label>
+            <select id="c-interest" style="background:var(--surface);border:1px solid var(--border-subtle);border-radius:10px;padding:0.85rem 1rem;color:var(--text);font-family:'Inter',sans-serif;font-size:0.9rem;font-weight:300;outline:none;transition:border-color 0.3s;width:100%;appearance:none;cursor:pointer;" onfocus="this.style.borderColor='var(--tangerine)'" onblur="this.style.borderColor='var(--border-subtle)'">
+              <option>Fresh Produce (Fruits & Veg)</option>
+              <option>Kenyan Coffee Supply</option>
+              <option>Agriculture Consulting</option>
+              <option>Technology Consulting</option>
+              <option>Financial & Accounting</option>
+              <option>Partnership / General Enquiry</option>
+            </select>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:0.4rem;">
+            <label style="font-size:0.72rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--text-muted);">Tell us more</label>
+            <textarea id="c-message" placeholder="Quantity needed, location, specific requirements..." rows="4" style="background:var(--surface);border:1px solid var(--border-subtle);border-radius:10px;padding:0.85rem 1rem;color:var(--text);font-family:'Inter',sans-serif;font-size:0.9rem;font-weight:300;outline:none;transition:border-color 0.3s;width:100%;resize:vertical;" onfocus="this.style.borderColor='var(--tangerine)'" onblur="this.style.borderColor='var(--border-subtle)'"></textarea>
+          </div>
+          <button class="btn-zin btn-fill" onclick="handleContact()" style="align-self:flex-start;">Send Message</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-main">
+    <div class="footer-brand">
+      <a href="index.html" class="nav-logo">
+        <div class="nav-logo-mark">Z</div>
+        <span class="nav-logo-text">Zinari Ventures</span>
+      </a>
+      <span class="footer-tagline-hand">From Kenyan soil, with pride.</span>
+      <p class="footer-blurb">A technology and agriculture firm dealing in fresh fruits, vegetables, poultry, and authentic Kenyan coffee — with expert consulting in agriculture, finance, and tech.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Products</h4>
+      <ul>
+        <li><a href="products.html">Fruits</a></li>
+        <li><a href="products.html">Vegetables</a></li>
+        <li><a href="products.html">Poultry</a></li>
+        <li><a href="coffee.html">Kenyan Coffee</a></li>
+        <li><a href="products.html">Wholesale Enquiry</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Services</h4>
+      <ul>
+        <li><a href="consulting.html">Agriculture Consulting</a></li>
+        <li><a href="consulting.html">Technology Consulting</a></li>
+        <li><a href="consulting.html">Finance & Accounting</a></li>
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="consulting.html#book">Book a Session</a></li>
+      </ul>
+    </div>
+    <div class="footer-contact footer-col">
+      <h4>Contact</h4>
+      <div class="footer-contact-item">
+        <span class="footer-contact-icon"><i class='bx bx-map'></i></span>
+        <div>
+          <span class="footer-contact-label">Location</span>
+          <span class="footer-contact-value">Nairobi, Kenya</span>
+        </div>
+      </div>
+      <div class="footer-contact-item">
+        <span class="footer-contact-icon"><i class='bx bx-envelope'></i></span>
+        <div>
+          <span class="footer-contact-label">Email</span>
+          <span class="footer-contact-value">hello@zinariventures.co.ke</span>
+        </div>
+      </div>
+      <div class="footer-contact-item">
+        <span class="footer-contact-icon"><i class='bx bxl-whatsapp'></i></span>
+        <div>
+          <span class="footer-contact-label">WhatsApp</span>
+          <span class="footer-contact-value">+254 700 000 000</span>
+        </div>
+      </div>
+      <div class="footer-map">
+        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d255282.35853743755!2d36.70730199999999!3d-1.3031934!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x182f1172d84d49a7%3A0xf7cf0254b297924c!2sNairobi!5e0!3m2!1sen!2ske!4v1700000000000!5m2!1sen!2ske" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="footer-bottom-left">© 2024 Zinari Ventures. All rights reserved.</div>
+    <div class="footer-bottom-right">
+      <a href="pages/privacy.html">Privacy Policy</a>
+      <span class="footer-divider">|</span>
+      <a href="pages/terms.html">Terms of Service</a>
+      <span class="footer-divider">|</span>
+      <span style="color:var(--text-muted);">A subsidiary of Robin Investments Group Inc.</span>
+    </div>
+  </div>
+</footer>
+
+<script src="main.js"></script>
+<script>
+function handleContact() {
+  const name = document.getElementById('c-name').value;
+  const contact = document.getElementById('c-contact').value;
+  const interest = document.getElementById('c-interest').value;
+  const message = document.getElementById('c-message').value;
+  if (!name || !contact) { showToast('Please fill in your name and contact.'); return; }
+  const wa = `https://wa.me/254700000000?text=Hello%20Zinari%20Ventures!%0A%0AName%3A%20${encodeURIComponent(name)}%0AContact%3A%20${encodeURIComponent(contact)}%0AInterest%3A%20${encodeURIComponent(interest)}%0A%0A${encodeURIComponent(message)}`;
+  window.open(wa, '_blank');
+  showToast('✓ Redirecting to WhatsApp...');
+}
+</script>
+</body>
+</html>
